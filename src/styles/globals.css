@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+/*
+ * Tailwind CSS v4 다크 모드 클래스(.dark) 및 Shadcn/ui 시맨틱 컬러 토큰 매핑
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+}
+
+/*
+ * 오피스 생존 본캐 테스트 — 전역 테마 스타일 (Shadcn/ui CSS 변수 기반)
+ * - 기본 모드: B급 밈 모드 (오피스 일렉트릭 블루 + 도파민 라임 옐로우)
+ * - 다크 모드(.dark): 미드나잇 슬레이트 기반 야근/퇴근길 눈 피로 최소화
+ * - HRD 진지 모드([data-mode="hrd"]): 트러스트 네이비 기반 리포트 톤
+ */
+
+@layer base {
+  :root {
+    /* 메인 & 서브 컬러 (B급 밈 모드 — 라이트) */
+    --background: 210 40% 98%;         /* #F8FAFC 클린 오피스 화이트 */
+    --foreground: 222 47% 11%;         /* #0F172A 딥 슬레이트 */
+
+    --card: 0 0% 100%;                 /* #FFFFFF 퓨어 화이트 */
+    --card-foreground: 222 47% 11%;    /* #0F172A */
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 230 100% 62%;           /* #3B5BFF 오피스 일렉트릭 블루 */
+    --primary-foreground: 0 0% 100%;   /* #FFFFFF */
+
+    --secondary: 210 40% 96%;          /* #F1F5F9 소프트 라벤더 그레이 */
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 40% 96%;              /* #F1F5F9 */
+    --muted-foreground: 215 16% 47%;   /* #64748B 쿨 그레이 */
+
+    --accent: 82 89% 79%;              /* #D9F99D 도파민 라임 옐로우 */
+    --accent-strong: 76 91% 60%;       /* #C6F63D 네온 라임 옐로우 */
+    --accent-foreground: 222 47% 11%;  /* #0F172A (밝은 라임 위 흰색 텍스트 금지) */
+
+    --destructive: 350 89% 60%;        /* #F43F5E 코랄 레드 */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;             /* #E2E8F0 라이트 슬레이트 */
+    --input: 214 32% 91%;
+    --ring: 230 100% 62%;              /* #3B5BFF 포커스 링 */
+
+    /* 시맨틱 컬러: 궁합(찰떡/혐관) */
+    --match-best: 160 84% 39%;         /* #10B981 에메랄드 그린 */
+    --match-best-bg: 152 81% 96%;      /* #ECFDF5 */
+    --match-caution: 350 89% 60%;      /* #F43F5E 코랄 레드 */
+    --match-caution-bg: 356 100% 97%;  /* #FFF1F2 */
+
+    /* 모서리 둥글기 기준값 */
+    --radius: 0.75rem;                 /* 12px (버튼/선택지 기본) */
+  }
+
+  /* 다크 모드 (.dark) — 순수 검정(#000000) 지양, 미드나잇 슬레이트 계층 적용 */
+  .dark {
+    --background: 222 41% 6%;          /* #090D16 미드나잇 슬레이트 */
+    --foreground: 210 40% 98%;         /* #F8FAFC 소프트 화이트 */
+
+    --card: 221 39% 11%;               /* #111827 다크 슬레이트 */
+    --card-foreground: 210 40% 98%;
+
+    --popover: 221 39% 11%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 229 100% 68%;           /* #5B7BFF 브라이트 일렉트릭 블루 */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 217 33% 17%;          /* #1E293B 다크 강조 박스 */
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;   /* #94A3B8 미스트 그레이 */
+
+    --accent: 76 91% 60%;              /* #C6F63D 네온 라임 옐로우 */
+    --accent-strong: 76 91% 60%;
+    --accent-foreground: 222 47% 11%;  /* #0F172A (접근성 명도 대비 유지) */
+
+    --destructive: 350 89% 65%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 217 33% 17%;             /* #1E293B 다크 보더 */
+    --input: 217 33% 17%;
+    --ring: 229 100% 68%;              /* #5B7BFF */
+  }
+
+  /* HRD 진지 모드 ([data-mode="hrd"]) — 팀장/임원 공유용 트러스트 네이비 톤 */
+  [data-mode="hrd"] {
+    --primary: 217 33% 17%;            /* #1E293B 트러스트 네이비 */
+    --primary-foreground: 0 0% 100%;
+    --accent: 210 40% 96%;             /* 차분한 슬레이트 틴트 */
+    --accent-foreground: 222 47% 11%;
+    --ring: 217 33% 17%;
+  }
+
+  .dark [data-mode="hrd"] {
+    --primary: 213 27% 84%;            /* 다크 배경 위 차분한 실버 슬레이트 */
+    --primary-foreground: 222 47% 11%;
+    --ring: 213 27% 84%;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+      system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo",
+      "Noto Sans KR", "Malgun Gothic", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}

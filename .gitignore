@@ -1,0 +1,19 @@
+# 의존성 및 빌드 산출물
+/node_modules
+/.next/
+/out/
+/build
+
+# Vercel 배포 설정
+.vercel
+
+# 환경 변수
+.env
+.env*.local
+
+# 로그 및 OS 파일
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+.vercel
