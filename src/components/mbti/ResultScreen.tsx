@@ -13,6 +13,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { MobileShell } from "@/components/mbti/MobileShell";
 import { ModeToggle } from "@/components/mbti/ModeToggle";
 import { ResultIdCard } from "@/components/mbti/ResultIdCard";
+import { TypePositionGrid } from "@/components/mbti/TypePositionGrid";
 import { HrdTranslatorCard } from "@/components/mbti/HrdTranslatorCard";
 import { MatchCard } from "@/components/mbti/MatchCard";
 import { ResultActionBar } from "@/components/mbti/ResultActionBar";
@@ -128,6 +129,14 @@ export function ResultScreen({
         >
           <ResultIdCard result={result} userName={displayName} mode={mode} />
         </motion.div>
+
+        {/* 2-1. 전체 8종 유형 포지션 그리드 & 3축 DNA 인포그래픽 */}
+        <TypePositionGrid
+          currentCode={result.code}
+          bestMatchCode={result.bestMatch.code}
+          cautionMatchCode={result.cautionMatch.code}
+          mode={mode}
+        />
 
         {/* 3. 핵심 강점 & 현실 고증 카드 */}
         <Card>

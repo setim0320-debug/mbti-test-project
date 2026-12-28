@@ -19,6 +19,10 @@ export { LoadingScreen, type LoadingScreenProps } from "./LoadingScreen";
 export { ModeToggle, type ModeToggleProps } from "./ModeToggle";
 export { ResultIdCard, type ResultIdCardProps } from "./ResultIdCard";
 export {
+  TypePositionGrid,
+  type TypePositionGridProps,
+} from "./TypePositionGrid";
+export {
   HrdTranslatorCard,
   type HrdTranslatorCardProps,
 } from "./HrdTranslatorCard";

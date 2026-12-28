@@ -10,7 +10,12 @@ import {
   ResultScreen,
 } from "@/components/mbti";
 import { calculateMbtiCode, findMbtiResult } from "@/lib/scoring";
-import type { MbtiQuestion, MbtiResult, QuestionOption } from "@/types/mbti";
+import type {
+  MbtiQuestion,
+  MbtiResult,
+  MbtiTypeCode,
+  QuestionOption,
+} from "@/types/mbti";
 
 /** 세션 스토리지 키 (user.name 유지용) */
 const USER_NAME_STORAGE_KEY = "mbti_user_name";
@@ -26,11 +31,12 @@ export default function HomePage() {
   const [step, setStep] = React.useState<FlowStep>("landing");
   const [user, setUser] = React.useState<{ name: string }>({ name: "" });
   const [fromTypeCode, setFromTypeCode] = React.useState<string | null>(null);
+  const [previewCode, setPreviewCode] = React.useState<MbtiTypeCode | null>(null);
   const [answers, setAnswers] = React.useState<
     Record<number, QuestionOption["value"]>
   >({});
 
-  // 마운트 시 sessionStorage의 user.name 및 딥링크 파라미터(?from=유형코드) 복원
+  // 마운트 시 sessionStorage의 user.name 및 딥링크/미리보기 파라미터 복원
   React.useEffect(() => {
     try {
       const savedName = window.sessionStorage.getItem(USER_NAME_STORAGE_KEY);
@@ -41,6 +47,11 @@ export default function HomePage() {
       const fromParam = params.get(mbtiData.uiFlow.result.shareDeepLinkParam);
       if (fromParam) {
         setFromTypeCode(fromParam.toUpperCase());
+      }
+      const previewParam = params.get("preview");
+      if (previewParam) {
+        setPreviewCode(previewParam.toUpperCase() as MbtiTypeCode);
+        setStep("result");
       }
     } catch {
       // 브라우저 환경 접근 불가 시 무시
@@ -106,7 +117,7 @@ export default function HomePage() {
   }
 
   if (step === "result") {
-    const resultCode = calculateMbtiCode(answers);
+    const resultCode = previewCode ?? calculateMbtiCode(answers);
     const resultData = findMbtiResult(resultCode, results);
 
     return (
